@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tropikura - Daun Ketapang Berkualitas Premium</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #2d5016;
+            --secondary-teal: #4a9b8e;
+            --accent-lime: #9bc53d;
+            --earthy-brown: #c4965a;
+            --light-green: #7fb069;
+            --cream: #f8f6f0;
+            --white-smoke: #f5f5f5;
+            --logo-green: #2d5016;
+            --logo-teal: #4a9b8e;
+            --logo-lime: #9bc53d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cream);
+            color: var(--primary-green);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(45, 80, 22, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-green) !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--primary-green) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--secondary-teal) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--logo-teal) 0%, var(--secondary-teal) 50%, var(--logo-lime) 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><path d="M0,50 Q250,0 500,50 T1000,50 V0 H0 Z"/></svg>') repeat-x;
+            background-size: 200px 100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+        }
+
+        .btn-custom {
+            background: var(--logo-lime);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(155, 197, 61, 0.4);
+        }
+
+        .btn-custom:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 80, 22, 0.4);
+        }
+
+        /* Sections */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--logo-teal);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--earthy-brown);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(45, 80, 22, 0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--logo-lime);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(45, 80, 22, 0.15);
+        }
+
+        .product-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--logo-teal), var(--logo-lime));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        /* About Section */
+        .about-section {
+            background: white;
+        }
+
+        .about-card {
+            background: var(--white-smoke);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--logo-teal);
+        }
+
+        /* Gallery Section */
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-placeholder {
+            height: 200px;
+            background: linear-gradient(45deg, var(--logo-teal), var(--logo-lime));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--logo-lime);
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 12px 15px;
+        }
+
+        .form-control:focus {
+            background: rgba(255,255,255,0.2);
+            border-color: var(--logo-lime);
+            color: white;
+            box-shadow: 0 0 0 0.2rem rgba(155, 197, 61, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--earthy-brown);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--logo-lime);
+        }
+
+        .navbar-nav .nav-link.active {
+            color: var(--logo-lime) !important;
+            font-weight: 600;
+        }
+
+        /* Back to top button animation */
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Product card enhanced styling */
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--logo-lime), var(--logo-teal), var(--earthy-brown));
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* Enhanced contact section */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 90px;
+            right: 20px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Statistics section styling */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-green), var(--logo-teal));
+            color: white;
+            padding: 80px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--logo-lime);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Floating Elements */
+        .floating-leaf {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 3rem;
+            color: var(--logo-lime);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .leaf-1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .leaf-2 {
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .leaf-3 {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <img src="assets/img/logo.png" alt="Tropikura Logo" class="logo-img">
+                Tropikura
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Tentang Kami</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Produk</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Galeri</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section mt-5">
+        
+        <div class="container">
+            <div class="row align-items-center hero-content">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">Tropikura</h1>
+                    <p class="hero-subtitle">Solusi Natural untuk Aquascape & Ikan Hias Anda</p>
+                    <p class="text-white-50 mb-4">Daun ketapang premium dari Desa Kandang, Comal, Pemalang. Kualitas terbaik untuk kesehatan ikan dan keindahan aquarium Anda.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#products" class="btn btn-custom">
+                            <i class="bi bi-eye me-2"></i>Lihat Produk Kami
+                        </a>
+                        <a href="#contact" class="btn btn-outline-light">
+                            <i class="bi bi-whatsapp me-2"></i>Hubungi Kami
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="hero-image">
+                        <img src="assets/img/logo-white.png" alt="Tropikura Logo" style="max-width: 300px; height: auto; opacity: 0.8; filter: brightness(1.2);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section section-padding">
+        <div class="container">
+            <h2 class="section-title">Tentang Kami</h2>
+            <p class="section-subtitle">Kisah Natural dari Desa Kandang</p>
+            
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="about-card text-center">
+                        <i class="bi bi-geo-alt-fill text-success" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <h4>Asal Lokal</h4>
+                        <p>Berasal dari Desa Kandang, Kecamatan Comal, Kabupaten Pemalang - menyediakan produk daun ketapang berkualitas tinggi dari sumber terpercaya.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="about-card text-center">
+                        <i class="bi bi-heart-fill text-success" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <h4>Filosofi Alami</h4>
+                        <p>Tropikura percaya pada kekuatan alam. Kami menghadirkan solusi natural yang aman dan efektif untuk kesehatan ikan hias dan keindahan aquascape.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="about-card text-center">
+                        <i class="bi bi-shield-check-fill text-success" style="font-size: 2.5rem; margin-bottom: 15px;"></i>
+                        <h4>Komitmen Kualitas</h4>
+                        <p>Setiap produk melalui proses seleksi ketat dan pengolahan yang tepat, memastikan kualitas terbaik untuk kepuasan pelanggan dan kelestarian alam.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Produk Kami</h2>
+            <p class="section-subtitle">Varian Daun Ketapang Premium untuk Berbagai Kebutuhan</p>
+            
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="product-card text-center">
+                        <div class="product-icon mx-auto">
+                            <i class="bi bi-tree"></i>
+                        </div>
+                        <h3 class="product-title">Daun Natural</h3>
+                        <p class="mb-4">Daun ketapang kering alami, siap pakai untuk aquascape & ikan hias. Proses pengeringan natural tanpa bahan kimia, menjaga kualitas tanin alami.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Kering sempurna, siap pakai</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Tanpa bahan pengawet</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Kemasan higienis</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Cocok untuk semua jenis ikan</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="product-card text-center">
+                        <div class="product-icon mx-auto">
+                            <i class="bi bi-droplet-half"></i>
+                        </div>
+                        <h3 class="product-title">Daun Fermentasi</h3>
+                        <p class="mb-4">Olahan daun ketapang fermentasi untuk khasiat lebih kuat. Proses fermentasi alami meningkatkan kandungan tanin dan senyawa bermanfaat.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Kandungan tanin lebih tinggi</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Efek antibakteri optimal</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Meningkatkan kekebalan ikan</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Proses fermentasi controlled</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="product-card text-center">
+                        <div class="product-icon mx-auto">
+                            <i class="bi bi-droplet-fill"></i>
+                        </div>
+                        <h3 class="product-title">Ekstrak Ketapang</h3>
+                        <p class="mb-4">Cairan tanin dari daun ketapang, kemasan botol siap pakai. Solusi praktis dan efektif untuk treatment air aquarium secara instant.</p>
+                        <ul class="list-unstyled text-start">
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Praktis dan instant</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Kemasan botol steril</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Dosis mudah dikontrol</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Tahan lama</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <div class="alert alert-success d-inline-block" role="alert" style="max-width: 800px;">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    <strong>Manfaat Daun Ketapang:</strong> Menurunkan pH air, efek antibakteri alami, meningkatkan warna ikan, mengurangi stress ikan, menciptakan kondisi air mendekati habitat asli, dan membantu proses penyembuhan luka pada ikan.
+                </div>
+                
+                <!-- Statistics Section -->
+                <div class="stats-section mt-5 rounded-4 p-4">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="stat-item">
+                                <span class="stat-number" data-count="100">0</span>
+                                <div class="stat-label">Pelanggan Puas</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-item">
+                                <span class="stat-number" data-count="3">0</span>
+                                <div class="stat-label">Varian Produk</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-item">
+                                <span class="stat-number" data-count="5">0</span>
+                                <div class="stat-label">Tahun Pengalaman</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-item">
+                                <span class="stat-number" data-count="24">0</span>
+                                <div class="stat-label">Jam Support</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding" style="background: white;">
+        <div class="container">
+            <h2 class="section-title">Galeri</h2>
+            <p class="section-subtitle">Kualitas Produk dan Proses Pengolahan</p>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">
+                            <div class="text-center">
+                                <i class="bi bi-tree-fill" style="font-size: 3rem; margin-bottom: 10px;"></i>
+                                <div>Daun Natural</div>
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h6>Daun Ketapang Natural</h6>
+                            <small class="text-muted">Kualitas premium siap pakai</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">
+                            <div class="text-center">
+                                <i class="bi bi-droplet-half" style="font-size: 3rem; margin-bottom: 10px;"></i>
+                                <div>Proses Fermentasi</div>
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h6>Proses Fermentasi</h6>
+                            <small class="text-muted">Pengolahan controlled untuk khasiat optimal</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">
+                            <div class="text-center">
+                                <i class="bi bi-box-seam" style="font-size: 3rem; margin-bottom: 10px;"></i>
+                                <div>Kemasan Produk</div>
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h6>Kemasan Higienis</h6>
+                            <small class="text-muted">Packaging aman dan rapi</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="gallery-item">
+                        <div class="gallery-placeholder">
+                            <div class="text-center">
+                                <i class="bi bi-water" style="font-size: 3rem; margin-bottom: 10px;"></i>
+                                <div>Penggunaan Aquarium</div>
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <h6>Aplikasi di Aquarium</h6>
+                            <small class="text-muted">Hasil optimal untuk ikan hias</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <h2 class="section-title text-white">Hubungi Kami</h2>
+            <p class="section-subtitle text-white-50">Mari Berkolaborasi untuk Aquascape Terbaik Anda</p>
+            
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="contact-card text-center">
+                        <i class="bi bi-whatsapp contact-icon"></i>
+                        <h5>WhatsApp</h5>
+                        <p>+62 812-3456-7890</p>
+                        <small class="text-white-50">Respon cepat untuk konsultasi produk</small>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="contact-card text-center">
+                        <i class="bi bi-envelope contact-icon"></i>
+                        <h5>Email</h5>
+                        <p>tropikura@gmail.com</p>
+                        <small class="text-white-50">Informasi lengkap dan penawaran khusus</small>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="contact-card text-center">
+                        <i class="bi bi-geo-alt contact-icon"></i>
+                        <h5>Alamat</h5>
+                        <p>Desa Kandang, Kecamatan Comal<br>Kabupaten Pemalang, Jawa Tengah</p>
+                        <small class="text-white-50">Kunjungi tempat produksi kami</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-card">
+                        <h4 class="text-center mb-4">Kirim Pesan</h4>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" placeholder="Nama Lengkap" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="email" class="form-control" placeholder="Email" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Subjek">
+                            </div>
+                            <div class="mb-4">
+                                <textarea class="form-control" rows="5" placeholder="Pesan Anda" required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-custom">
+                                    <i class="bi bi-send me-2"></i>Kirim Pesan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <h5 class="mb-3">
+                        <img src="assets/img/logo.png" alt="Tropikura Logo" style="height: 30px; width: auto; margin-right: 10px;">Tropikura
+                    </h5>
+                    <p>Solusi natural terpercaya untuk aquascape dan ikan hias. Produk berkualitas dari Desa Kandang, Pemalang.</p>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="mb-3">Produk Kami</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#products" class="text-white-50 text-decoration-none">Daun Natural</a></li>
+                        <li><a href="#products" class="text-white-50 text-decoration-none">Daun Fermentasi</a></li>
+                        <li><a href="#products" class="text-white-50 text-decoration-none">Ekstrak Ketapang</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="mb-3">Ikuti Kami</h6>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-whatsapp"></i></a>
+                        <a href="#"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Tropikura. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0 text-white-50">Made with 💚 from Pemalang</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="#" class="whatsapp-float" id="whatsappFloat" title="Chat via WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.offsetTop;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const name = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            const subject = this.querySelector('input[placeholder="Subjek"]').value;
+            const message = this.querySelector('textarea').value;
+            
+            // Show success message
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Terkirim!';
+            submitBtn.disabled = true;
+            
+            // Reset form after 2 seconds
+            setTimeout(() => {
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+            
+            // In real implementation, you would send this data to your server
+            console.log('Form submitted:', { name, email, subject, message });
+        });
+
+        // Animate on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.product-card, .about-card, .gallery-item');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Initialize animation styles
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.product-card, .about-card, .gallery-item');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'all 0.6s ease';
+            });
+        });
+
+        // Scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+
+        // WhatsApp integration
+        function openWhatsApp() {
+            const phoneNumber = '6281234567890'; // Replace with actual number
+            const message = 'Halo Tropikura, saya tertarik dengan produk daun ketapang Anda.';
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Add WhatsApp click handlers
+        document.addEventListener('DOMContentLoaded', function() {
+            const whatsappButtons = document.querySelectorAll('a[href="#contact"]:contains("WhatsApp"), .bi-whatsapp');
+            whatsappButtons.forEach(btn => {
+                if (btn.textContent.includes('WhatsApp') || btn.classList.contains('bi-whatsapp')) {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        openWhatsApp();
+                    });
+                }
+            });
+        });
+
+        // Typing effect for hero subtitle
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing effect
+        window.addEventListener('load', function() {
+            const subtitle = document.querySelector('.hero-subtitle');
+            const originalText = subtitle.textContent;
+            setTimeout(() => {
+                typeWriter(subtitle, originalText, 50);
+            }, 1000);
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.floating-leaf');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.1 + (index * 0.05);
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Product card hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // Gallery modal functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Create modal for gallery preview
+                    const modal = document.createElement('div');
+                    modal.className = 'modal fade';
+                    modal.innerHTML = `
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Galeri Tropikura</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body text-center">
+                                    <div class="gallery-placeholder mb-3">
+                                        <div>
+                                            <i class="bi bi-image" style="font-size: 4rem; margin-bottom: 20px;"></i>
+                                            <p>Preview Gambar Produk</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-muted">Gambar berkualitas tinggi produk daun ketapang Tropikura</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.body.appendChild(modal);
+                    const modalInstance = new bootstrap.Modal(modal);
+                    modalInstance.show();
+                    
+                    // Remove modal after hide
+                    modal.addEventListener('hidden.bs.modal', function() {
+                        document.body.removeChild(modal);
+                    });
+                });
+            });
+        });
+
+        // Smooth number counting animation
+        function animateNumbers() {
+            const numberElements = document.querySelectorAll('[data-count]');
+            
+            numberElements.forEach(element => {
+                const target = parseInt(element.getAttribute('data-count'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        element.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(current);
+                    }
+                }, 16);
+            });
+        }
+
+        // Initialize on scroll
+        let numbersAnimated = false;
+        window.addEventListener('scroll', function() {
+            if (!numbersAnimated) {
+                const aboutSection = document.querySelector('#about');
+                if (aboutSection && aboutSection.getBoundingClientRect().top < window.innerHeight) {
+                    animateNumbers();
+                    numbersAnimated = true;
+                }
+            }
+        });
+
+        // Active navigation highlight
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                if (sectionTop <= 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }
+        });
+
+        // Add to top button
+        const backToTopButton = document.createElement('button');
+        backToTopButton.innerHTML = '<i class="bi bi-arrow-up"></i>';
+        backToTopButton.className = 'btn btn-custom position-fixed';
+        backToTopButton.style.cssText = `
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        `;
+        
+        document.body.appendChild(backToTopButton);
+        
+        // Show/hide back to top button
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.display = 'block';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+        
+        // Back to top functionality
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        console.log('🌿 Tropikura Website Loaded Successfully! 🌿');
+    </script>
+
+    <!-- Optional: Add preloader -->
+    <div id="preloader" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--cream);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+    ">
+        <div class="text-center">
+            <div class="spinner-border text-success mb-3" style="width: 3rem; height: 3rem;" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <h5 style="color: var(--primary-green);">Tropikura</h5>
+            <p style="color: var(--secondary-teal);">Loading...</p>
+        </div>
+    </div>
+</body>
+</html>
